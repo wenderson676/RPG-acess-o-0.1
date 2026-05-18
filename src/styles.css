@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-xp: var(--xp);
+  --color-energy: var(--energy);
+  --color-gold: var(--gold);
+
+  --color-titans: var(--titans);
+  --color-minds: var(--minds);
+  --color-guardians: var(--guardians);
+  --color-executors: var(--executors);
+  --color-creators: var(--creators);
+  --color-merchants: var(--merchants);
+  --color-nomads: var(--nomads);
+
+  --color-rarity-common: var(--rarity-common);
+  --color-rarity-uncommon: var(--rarity-uncommon);
+  --color-rarity-rare: var(--rarity-rare);
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-legendary: var(--rarity-legendary);
+  --color-rarity-mythic: var(--rarity-mythic);
+
+  --color-attr-vitality: var(--attr-vitality);
+  --color-attr-intellect: var(--attr-intellect);
+  --color-attr-balance: var(--attr-balance);
+  --color-attr-discipline: var(--attr-discipline);
+  --color-attr-expression: var(--attr-expression);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Deep cosmic dark theme — premium RPG */
+  --background: oklch(0.16 0.03 270);
+  --foreground: oklch(0.97 0.01 250);
+  --card: oklch(0.21 0.04 268);
+  --card-foreground: oklch(0.97 0.01 250);
+  --popover: oklch(0.19 0.04 268);
+  --popover-foreground: oklch(0.97 0.01 250);
+  --primary: oklch(0.78 0.18 75);
+  --primary-foreground: oklch(0.16 0.03 270);
+  --secondary: oklch(0.28 0.05 270);
+  --secondary-foreground: oklch(0.97 0.01 250);
+  --muted: oklch(0.24 0.03 270);
+  --muted-foreground: oklch(0.7 0.03 260);
+  --accent: oklch(0.7 0.18 230);
+  --accent-foreground: oklch(0.16 0.03 270);
+  --destructive: oklch(0.65 0.23 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.18 75);
+
+  /* Stat colors */
+  --xp: oklch(0.78 0.18 75);
+  --energy: oklch(0.75 0.18 145);
+  --gold: oklch(0.85 0.17 90);
+
+  /* Class colors */
+  --titans: oklch(0.7 0.2 35);
+  --minds: oklch(0.72 0.17 235);
+  --guardians: oklch(0.78 0.16 175);
+  --executors: oklch(0.7 0.15 260);
+  --creators: oklch(0.72 0.22 340);
+  --merchants: oklch(0.82 0.17 85);
+  --nomads: oklch(0.74 0.2 200);
+
+  /* Rarity */
+  --rarity-common: oklch(0.7 0.02 260);
+  --rarity-uncommon: oklch(0.75 0.18 150);
+  --rarity-rare: oklch(0.72 0.18 240);
+  --rarity-epic: oklch(0.7 0.22 305);
+  --rarity-legendary: oklch(0.82 0.18 80);
+  --rarity-mythic: oklch(0.72 0.25 15);
+
+  /* Attributes */
+  --attr-vitality: oklch(0.78 0.18 145);
+  --attr-intellect: oklch(0.72 0.17 235);
+  --attr-balance: oklch(0.78 0.16 175);
+  --attr-discipline: oklch(0.78 0.18 75);
+  --attr-expression: oklch(0.72 0.22 340);
+
+  /* Diary */
+  --amber: oklch(0.78 0.18 75);
+  --amber-deep: oklch(0.55 0.18 60);
+  --paper: oklch(0.92 0.04 85);
+  --paper-ink: oklch(0.28 0.04 60);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, oklch(0.22 0.05 270), oklch(0.16 0.03 280));
+  --gradient-gold: linear-gradient(135deg, oklch(0.85 0.17 90), oklch(0.7 0.18 60));
+  --gradient-aura: radial-gradient(circle at center, color-mix(in oklab, var(--primary) 35%, transparent), transparent 70%);
+
+  /* Shadows */
+  --shadow-glow: 0 0 30px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-card: 0 10px 30px -10px oklch(0 0 0 / 0.5), 0 0 0 1px oklch(1 0 0 / 0.05);
+  --shadow-elevated: 0 20px 50px -20px oklch(0 0 0 / 0.7);
+}
+
+.dark {
+  /* same as root — app is dark by default */
+  --background: oklch(0.16 0.03 270);
+  --foreground: oklch(0.97 0.01 250);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 12%, transparent), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, color-mix(in oklab, var(--accent) 10%, transparent), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .surface-card {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--card) 95%, transparent), color-mix(in oklab, var(--card) 70%, transparent));
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(8px);
+  }
+  .glow-primary { box-shadow: var(--shadow-glow); }
+  .aura-bg::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: var(--gradient-aura);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@keyframes pulse-aura {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes spark-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.4); opacity: 0; }
+}
+@keyframes level-burst {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes idle-sprite {
+  0%   { transform: translateY(0)    scaleY(1)    rotate(0deg); }
+  25%  { transform: translateY(-3px) scaleY(1.01) rotate(-0.6deg); }
+  50%  { transform: translateY(-6px) scaleY(0.985) rotate(0deg); }
+  75%  { transform: translateY(-3px) scaleY(1.01) rotate(0.6deg); }
+  100% { transform: translateY(0)    scaleY(1)    rotate(0deg); }
+}
+@keyframes idle-aura-sprite {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  25%      { opacity: 0.75; transform: scale(1.03); }
+  50%      { opacity: 0.95; transform: scale(1.06); }
+  75%      { opacity: 0.75; transform: scale(1.03); }
+}
+
+@keyframes page-flip-right {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-25deg); }
+}
+@keyframes page-flip-left {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(25deg); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-aura { animation: pulse-aura 3s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 4s ease-in-out infinite; }
+.animate-spark-rise { animation: spark-rise 1.4s ease-out forwards; }
+.animate-level-burst { animation: level-burst 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.animate-page-flip-right { animation: page-flip-right 0.4s ease-in forwards; transform-origin: left center; }
+.animate-page-flip-left { animation: page-flip-left 0.4s ease-in forwards; transform-origin: right center; }
+.animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
+.animate-idle-sprite { animation: idle-sprite 1.2s steps(4, end) infinite; transform-origin: 50% 100%; }
+.animate-idle-aura-sprite { animation: idle-aura-sprite 1.2s steps(4, end) infinite; }
